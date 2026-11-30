@@ -3,57 +3,96 @@
 @import "shadcn/tailwind.css";
 
 /*
- * Homefills design tokens (Design.md §2, §19.1). Every colour in the app comes
- * from these variables; the HEX values are the approved brand palette.
+ * Homefills design tokens (Design.md §3 and §18). Every colour, radius, border, shadow and
+ * duration in the app comes from here. Components use the Tailwind names mapped in @theme.
  */
 :root {
-  --hf-bg: #fefcb9;
-  --hf-yellow: #e2b60b;
-  --hf-purple: #902e91;
-  --hf-orange: #db9444;
-  --hf-white: #fdfdfc;
-  --hf-text: #282522;
-  --hf-text-muted: #716b58;
-  --hf-border: #e5dfa5;
-  --hf-surface-soft: #fffde0;
-  --hf-disabled: #f1edc7;
-  --hf-peach: #ffe5d4; /* light text on purple (5.83:1) */
+  /* Core palette */
+  --hf-vanilla: #fef9ed;
+  --hf-coral: #ff633d;
+  --hf-yellow: #ffd23f;
+  --hf-lavender: #dccbfa;
+  --hf-mint: #e8f5cb;
+  --hf-blue: #dcebff;
+  --hf-pink: #f28ab5;
+  --hf-black: #171717;
+  --hf-white: #ffffff;
+  --hf-muted: #66615b;
 
-  --hf-purple-hover: #7a2579;
-  --hf-purple-pressed: #6b1f6c;
-  --hf-purple-tint: rgb(144 46 145 / 0.08);
-  --hf-on-purple: #fdfdfc;
+  /* Derived */
+  --hf-coral-hover: #ff7a59;
+  --hf-coral-pressed: #e84e28;
+  --hf-coral-text: #c2381a;
+  --hf-coral-soft: #ffe1d6;
+  --hf-yellow-soft: #fff0b8;
+  --hf-pink-soft: #fbdce8;
+  --hf-line: #d8d2c4;
+  --hf-disabled: #eee9dc;
+  --hf-muted-on-dark: #a8a29a;
   --hf-success: #2f6b3a;
-  --hf-warning: #7a5200;
   --hf-error: #b3261e;
 
-  --header-h: 4rem;
-  --bottom-nav-h: 4rem;
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Semantic (Design.md §18) */
+  --color-background: var(--hf-vanilla);
+  --color-surface: var(--hf-white);
+  --color-surface-elevated: var(--hf-white);
+  --color-surface-dark: var(--hf-black);
+  --color-primary: var(--hf-coral);
+  --color-primary-hover: var(--hf-coral-hover);
+  --color-primary-pressed: var(--hf-coral-pressed);
+  --color-primary-soft: var(--hf-coral-soft);
+  --color-primary-text: var(--hf-coral-text);
+  --color-on-primary: var(--hf-black);
+  --color-accent-yellow: var(--hf-yellow);
+  --color-accent-yellow-soft: var(--hf-yellow-soft);
+  --color-accent-lavender: var(--hf-lavender);
+  --color-accent-mint: var(--hf-mint);
+  --color-accent-blue: var(--hf-blue);
+  --color-accent-pink: var(--hf-pink);
+  --color-accent-pink-soft: var(--hf-pink-soft);
+  --color-text-primary: var(--hf-black);
+  --color-text-secondary: var(--hf-muted);
+  --color-text-on-dark: var(--hf-vanilla);
+  --color-text-on-dark-secondary: var(--hf-muted-on-dark);
+  --color-border: var(--hf-black);
+  --color-border-subtle: var(--hf-line);
+  --color-shadow: var(--hf-black);
+  --color-disabled: var(--hf-disabled);
+  --color-focus: var(--hf-black);
+  --color-success: var(--hf-success);
+  --color-error: var(--hf-error);
 
-  /* shadcn/ui tokens mapped onto the brand palette */
-  --background: var(--hf-bg);
-  --foreground: var(--hf-text);
-  --card: var(--hf-white);
-  --card-foreground: var(--hf-text);
-  --popover: var(--hf-white);
-  --popover-foreground: var(--hf-text);
-  --primary: var(--hf-purple);
-  --primary-foreground: var(--hf-on-purple);
-  --secondary: var(--hf-surface-soft);
-  --secondary-foreground: var(--hf-text);
-  --muted: var(--hf-surface-soft);
-  --muted-foreground: var(--hf-text-muted);
-  --accent: var(--hf-surface-soft);
-  --accent-foreground: var(--hf-text);
-  --destructive: var(--hf-error);
-  --border: var(--hf-border);
-  --input: var(--hf-text-muted);
-  --ring: var(--hf-purple);
-  --radius: 0.5rem;
+  /* Layout */
+  --header-h: 4rem;
+  --announce-h: 2.25rem;
+  /* Header + announcement bar + the header's 1px bottom border: what sticky elements sit below. */
+  --chrome-h: calc(var(--header-h) + var(--announce-h) + 1px);
+  --bottom-nav-h: 4rem;
+
+  /* shadcn/ui variables mapped onto the semantic tokens */
+  --background: var(--color-background);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-primary);
+  --primary-foreground: var(--color-on-primary);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: var(--color-disabled);
+  --muted-foreground: var(--color-text-secondary);
+  --accent: var(--color-primary-soft);
+  --accent-foreground: var(--color-text-primary);
+  --destructive: var(--color-error);
+  --border: var(--color-border-subtle);
+  --input: var(--color-border);
+  --ring: var(--color-focus);
+  --radius: 0.625rem;
 }
 
 @theme inline {
+  /* shadcn/ui */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -73,53 +112,81 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-canvas: var(--hf-bg);
-  --color-turmeric: var(--hf-yellow);
-  --color-purple: var(--hf-purple);
-  --color-purple-hover: var(--hf-purple-hover);
-  --color-purple-pressed: var(--hf-purple-pressed);
-  --color-purple-tint: var(--hf-purple-tint);
-  --color-orange: var(--hf-orange);
-  --color-surface: var(--hf-white);
-  --color-ink: var(--hf-text);
-  --color-subtle: var(--hf-text-muted);
-  --color-line: var(--hf-border);
-  --color-soft: var(--hf-surface-soft);
+  /* Homefills palette (Tailwind names) */
+  --color-cream: var(--hf-vanilla);
+  --color-coral: var(--hf-coral);
+  --color-coral-hover: var(--hf-coral-hover);
+  --color-coral-pressed: var(--hf-coral-pressed);
+  --color-coral-text: var(--hf-coral-text);
+  --color-coral-soft: var(--hf-coral-soft);
+  --color-sun: var(--hf-yellow);
+  --color-sun-soft: var(--hf-yellow-soft);
+  --color-lavender: var(--hf-lavender);
+  --color-mint: var(--hf-mint);
+  --color-sky: var(--hf-blue);
+  --color-pink: var(--hf-pink);
+  --color-pink-soft: var(--hf-pink-soft);
+  --color-ink: var(--hf-black);
+  --color-white: var(--hf-white);
+  --color-subtle: var(--hf-muted);
+  --color-subtle-dark: var(--hf-muted-on-dark);
+  --color-line: var(--hf-line);
   --color-disabled: var(--hf-disabled);
-  --color-peach: var(--hf-peach);
   --color-success: var(--hf-success);
-  --color-warning: var(--hf-warning);
   --color-error: var(--hf-error);
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, Arial, sans-serif;
-  --font-heading: var(--font-archivo), ui-sans-serif, system-ui, Arial, sans-serif;
-  --font-serif: var(--font-proza), ui-serif, Georgia, serif;
+  /* Typography (Design.md §4). The display stack falls back to Manrope for the digits and
+     punctuation the TRT Structa Pro demo does not contain. */
+  --font-sans: var(--font-manrope), "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --font-display: var(--font-trt), var(--font-manrope), "Segoe UI", system-ui, sans-serif;
 
-  /* Fluid type scale */
-  --text-display: clamp(2.375rem, 1.55rem + 3.3vw, 4.5rem);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.02em;
-  --text-h2: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
+  --text-display-xl: clamp(2.5rem, 1.55rem + 4.4vw, 5rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display: clamp(2rem, 1.45rem + 2.6vw, 3.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.015em;
+  --text-h1: clamp(1.875rem, 1.45rem + 1.9vw, 2.75rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h2: clamp(1.625rem, 1.3rem + 1.5vw, 2.375rem);
   --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.015em;
-  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-h3--line-height: 1.25;
-  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3-display: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-h3-display--line-height: 1.1;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead--line-height: 1.6;
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.4;
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.2;
+  --text-price: 1.125rem;
+  --text-price--line-height: 1.1;
+  --text-price-lg: 1.5rem;
+  --text-price-lg--line-height: 1.1;
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  /* Shape (Design.md §6) */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
 
-  --shadow-float: 0 12px 32px -12px rgb(40 37 34 / 0.22);
-  --ease-soft: var(--ease-out-soft);
+  --shadow-hard-sm: 2px 2px 0 0 var(--hf-black);
+  --shadow-hard-md: 4px 4px 0 0 var(--hf-black);
+  --shadow-hard-lg: 6px 6px 0 0 var(--hf-black);
+  --shadow-hard-sun: 2px 2px 0 0 var(--hf-yellow);
+  --shadow-clay-sm: inset 0 2px 0 0 rgb(255 255 255 / 0.7), 0 6px 16px -8px rgb(23 23 23 / 0.18);
+  --shadow-clay-md: inset 0 2px 0 0 rgb(255 255 255 / 0.7), 0 14px 32px -14px rgb(23 23 23 / 0.24);
+
+  /* Motion (Design.md §13) */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
-/* Page container: 16 → 96px gutters (design.md §4), max 1520px. */
+/* ---------- Layout utilities ---------- */
+
+/* Page container: 16 → 96px gutters, max 1520px (Design.md §5.2). */
 @utility container-page {
   width: 100%;
   max-width: 95rem;
@@ -142,7 +209,7 @@
   }
 }
 
-/* Vertical section rhythm: 40 → 96px (design.md §4). */
+/* Vertical section rhythm: 40 → 64 → 96px (Design.md §5.3). */
 @utility section-y {
   padding-block: 2.5rem;
   @media (width >= 48rem) {
@@ -153,13 +220,88 @@
   }
 }
 
+/* Small label above a section heading. Sentence case, coral text on cream or white only. */
 @utility eyebrow {
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
   font-size: var(--text-meta);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
+
+/* ---------- Borders (Design.md §6.2) ---------- */
+
+@utility edge-hair {
+  border: 1px solid var(--hf-line);
+}
+@utility edge-ui {
+  border: 1.5px solid var(--hf-black);
+}
+@utility edge-strong {
+  border: 2px solid var(--hf-black);
+}
+
+/* ---------- Tactile press model (Design.md §13.3) ---------- */
+
+/* Buttons, chips, quantity controls: rest hard-sm, hover lifts to hard-md, press sinks in. */
+@utility press {
+  box-shadow: var(--shadow-hard-sm);
+  transition:
+    transform 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard),
+    background-color 120ms var(--ease-standard);
+  @media (hover: hover) {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-hard-md);
+    }
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  &:disabled,
+  &[aria-disabled="true"] {
+    box-shadow: none;
+  }
+}
+
+/* Category cards and promo blocks: rest hard-md, hover hard-lg. */
+@utility press-lg {
+  box-shadow: var(--shadow-hard-md);
+  transition:
+    transform 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard);
+  @media (hover: hover) {
+    &:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hard-lg);
+    }
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+}
+
+/* Buttons on Soft Black surfaces: the hard shadow switches to Sunshine Yellow. */
+@utility press-on-dark {
+  box-shadow: var(--shadow-hard-sun);
+  transition:
+    transform 180ms var(--ease-standard),
+    box-shadow 180ms var(--ease-standard);
+  @media (hover: hover) {
+    &:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 0 var(--hf-yellow);
+    }
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+}
+
+/* ---------- Base ---------- */
 
 @layer base {
   * {
@@ -168,41 +310,47 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-h) + 1rem);
+    /* Anchors and scrollIntoView land below the sticky header + announcement bar. */
+    scroll-padding-top: var(--chrome-h);
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-background text-foreground antialiased;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+  /* Display face for page titles and section headings (Design.md §4.2). UI headings (h3+) use Manrope. */
   h1,
-  h2,
-  h3,
-  h4 {
-    font-family: var(--font-heading);
-    color: var(--hf-purple);
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-text-primary);
     text-wrap: balance;
   }
-  ::selection {
-    background: var(--hf-purple);
-    color: var(--hf-on-purple);
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-wrap: balance;
   }
   p {
     text-wrap: pretty;
   }
+  ::selection {
+    background: var(--hf-yellow);
+    color: var(--hf-black);
+  }
   :focus-visible {
-    outline: 2px solid var(--hf-purple);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
-    border-radius: 2px;
   }
 }
 
-/* On turmeric the purple ring is only 3.66:1, so use charcoal (Design.md 13.2). */
-.on-purple :focus-visible {
-  outline-color: var(--hf-peach);
-}
-
-.on-turmeric :focus-visible {
-  outline-color: var(--hf-text);
+/* On Soft Black surfaces the focus ring switches to Sunshine Yellow (12.41:1). */
+.on-dark :focus-visible {
+  outline-color: var(--hf-yellow);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -215,5 +363,14 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  /* State changes stay visible as colour and shadow, without movement. */
+  .press:hover,
+  .press:active,
+  .press-lg:hover,
+  .press-lg:active,
+  .press-on-dark:hover,
+  .press-on-dark:active {
+    transform: none !important;
   }
 }

@@ -43,7 +43,9 @@ export function SmoothScroll({ children }: { children?: ReactNode }) {
         const el = document.querySelector(href);
         if (el) {
           e.preventDefault();
-          lenis.scrollTo(el as HTMLElement, { offset: -70 });
+          // Same offset the CSS uses for anchors: the sticky header + announcement bar.
+          const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+          lenis.scrollTo(el as HTMLElement, { offset: -offset });
         }
       }
     };

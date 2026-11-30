@@ -12,16 +12,14 @@ import mobileImg from "@/assets/Images/Why Homefills/Why Homefills Mobile.png";
  * - Mobile: Full uncropped 9:16 portrait infographic (Why Homefills Mobile.png).
  * - Desktop: Full uncropped 16:9 landscape infographic (Why Homefills desktop.png).
  *
- * Performance:
- * - priority={true} ensures high-priority preload and fast initial loading
- * - Next.js automatic WebP/AVIF generation optimizes 9.5MB source files for instant rendering
+ * Performance: below the fold, so the images load lazily; Next.js serves optimised sizes.
  */
 export function WhyHomefills() {
   return (
     <section
       id="why-homefills"
       aria-label="Why Homefills"
-      className="relative w-full overflow-hidden bg-[#FAF2D8]"
+      className="relative w-full overflow-hidden bg-cream"
     >
       {/* Screen-reader accessible label for SEO and accessibility */}
       <h2 className="sr-only">
@@ -33,7 +31,6 @@ export function WhyHomefills() {
         <Image
           src={mobileImg}
           alt="Why Homefills: Rooted in Spice Expertise, Carefully Sourced Ingredients, Transparency You Can Explore, and Thoughtful Processing"
-          priority
           quality={95}
           sizes="100vw"
           className="h-auto w-full select-none"
@@ -45,7 +42,6 @@ export function WhyHomefills() {
         <Image
           src={desktopImg}
           alt="Why Homefills: Rooted in Spice Expertise, Carefully Sourced Ingredients, Transparency You Can Explore, and Thoughtful Processing"
-          priority
           quality={95}
           sizes="100vw"
           className="h-auto w-full select-none"

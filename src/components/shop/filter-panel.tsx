@@ -8,10 +8,10 @@ import { categoryName } from "./use-shop-query";
 
 const options = filterOptions(products);
 
-const legend = "mb-2 font-heading text-sm font-semibold text-purple";
+const legend = "mb-2 text-sm font-extrabold text-ink";
 const row =
-  "flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-2 text-[0.9375rem] text-ink hover:bg-soft has-disabled:cursor-not-allowed has-disabled:text-subtle";
-const input = "size-4.5 accent-purple";
+  "flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-2 text-[0.9375rem] font-semibold text-ink transition-colors hover:bg-coral-soft has-disabled:cursor-not-allowed has-disabled:text-subtle";
+const input = "size-5 accent-coral";
 
 /** Every filter, used inside the More filters / Filters sheet. Changes apply immediately. */
 export function FilterPanel({
@@ -95,8 +95,8 @@ export function FilterPanel({
                 aria-pressed={active}
                 onClick={() => update(active ? { min: null, max: null } : { min: p.min, max: p.max })}
                 className={cn(
-                  "min-h-10 rounded-full border px-3.5 font-heading text-sm font-semibold transition-colors",
-                  active ? "border-purple bg-purple text-surface" : "border-subtle bg-surface text-purple hover:border-purple",
+                  "min-h-10 rounded-sm edge-ui px-3.5 text-sm font-bold text-ink transition-[background-color,box-shadow] duration-180",
+                  active ? "bg-coral-soft shadow-hard-sm" : "bg-white hover:bg-cream",
                 )}
               >
                 {p.label}
@@ -106,7 +106,7 @@ export function FilterPanel({
         </div>
         <div className="flex items-end gap-3">
           {(["min", "max"] as const).map((k) => (
-            <label key={k} className="flex flex-1 flex-col gap-1 text-meta text-subtle">
+            <label key={k} className="flex flex-1 flex-col gap-1 text-meta font-semibold text-ink">
               {k === "min" ? "Min (₹)" : "Max (₹)"}
               <input
                 type="number"
@@ -115,7 +115,7 @@ export function FilterPanel({
                 placeholder={String(k === "min" ? options.priceRange[0] : options.priceRange[1])}
                 value={query[k] ?? ""}
                 onChange={(e) => update({ [k]: e.target.value === "" ? null : Math.max(0, Math.round(Number(e.target.value))) }, "replace")}
-                className="h-11 w-full rounded-md border border-subtle bg-surface px-3 font-heading text-[0.9375rem] text-ink"
+                className="h-11 w-full rounded-sm edge-ui bg-white px-3 text-[0.9375rem] font-medium text-ink placeholder:text-subtle"
               />
             </label>
           ))}

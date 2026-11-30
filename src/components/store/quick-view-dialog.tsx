@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -12,13 +12,13 @@ import { categoryHref, DEMO_PRICING, formatPrice, getCategory, type Product } fr
 import { QuantityStepper } from "./quantity-stepper";
 import { useStore } from "./store-provider";
 
+/** Quick View (Design.md §11.9): centred dialog from 640px, bottom sheet on phones. */
 export function QuickViewDialog() {
   const { quickView, openQuickView } = useStore();
 
   return (
     <Dialog open={quickView !== null} onOpenChange={(open) => !open && openQuickView(null)}>
-      {/* Phones: a bottom sheet. From sm up: a centred modal. */}
-      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto rounded-xl p-0 sm:max-w-3xl max-sm:top-auto max-sm:bottom-0 max-sm:left-0 max-sm:max-h-[88dvh] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:pb-[env(safe-area-inset-bottom)]">
+      <DialogContent className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto p-0 sm:max-w-3xl max-sm:top-auto max-sm:bottom-0 max-sm:left-0 max-sm:max-h-[88dvh] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:pb-[env(safe-area-inset-bottom)]">
         {/* key resets quantity when a different product opens */}
         {quickView && <QuickViewBody key={quickView.id} product={quickView} />}
       </DialogContent>
@@ -33,7 +33,7 @@ function QuickViewBody({ product }: { product: Product }) {
 
   return (
     <div className="grid sm:grid-cols-2">
-      <div className="relative h-56 bg-surface sm:h-auto sm:min-h-96">
+      <div className="relative h-56 bg-white sm:h-auto sm:min-h-96">
         <Image
           src={product.image}
           alt={`${product.name} pack`}
@@ -43,19 +43,19 @@ function QuickViewBody({ product }: { product: Product }) {
           className="object-contain p-6"
         />
       </div>
-      <div className="flex flex-col gap-5 border-t border-line p-6 sm:border-t-0 sm:border-l sm:p-8">
-        <div className="flex flex-col gap-2 pr-8">
-          <p className="eyebrow text-purple">{category.name}</p>
-          <DialogTitle className="text-h3 font-semibold text-purple">{product.name}</DialogTitle>
+      <div className="flex flex-col gap-5 border-t border-line bg-cream p-6 sm:border-t-0 sm:border-l sm:p-8">
+        <div className="flex flex-col gap-1.5 pr-10">
+          <p className="text-meta font-semibold text-subtle">{category.name}</p>
+          <DialogTitle className="text-[1.375rem] leading-tight font-bold">{product.name}</DialogTitle>
           {product.alsoKnownAs && (
-            <DialogDescription className="font-serif text-base text-ink">{product.alsoKnownAs}</DialogDescription>
+            <DialogDescription className="text-base text-ink">{product.alsoKnownAs}</DialogDescription>
           )}
         </div>
 
         {product.packNotes && (
           <ul className="flex flex-col gap-2" aria-label="Printed on the pack">
             {product.packNotes.map((note) => (
-              <li key={note} className="flex items-center gap-2 text-sm text-ink">
+              <li key={note} className="flex items-center gap-2 text-sm font-medium text-ink">
                 <Check className="size-4 text-success" aria-hidden />
                 {note}
               </li>
@@ -63,7 +63,7 @@ function QuickViewBody({ product }: { product: Product }) {
           </ul>
         )}
 
-        <p className="font-serif text-ink">{product.description}</p>
+        <p className="text-base leading-relaxed text-ink">{product.description}</p>
 
         <dl className="grid grid-cols-3 gap-3 border-y border-line py-3 text-sm">
           {[
@@ -73,17 +73,19 @@ function QuickViewBody({ product }: { product: Product }) {
           ].map(([term, value]) => (
             <div key={term}>
               <dt className="text-meta text-subtle">{term}</dt>
-              <dd className="font-heading font-semibold text-ink">{value}</dd>
+              <dd className="font-bold text-ink">{value}</dd>
             </div>
           ))}
         </dl>
 
-        <p className="font-heading text-h3 font-semibold text-purple tabular-nums">
+        <p className="flex flex-wrap items-baseline gap-x-2 text-price-lg font-extrabold tracking-[-0.01em] text-ink tabular-nums">
           {formatPrice(product.price)}
-          <span className="ml-2 text-meta font-normal text-subtle">{DEMO_PRICING ? "Demo price and pack size" : product.packSize}</span>
+          <span className="text-meta font-medium tracking-normal text-subtle">
+            {DEMO_PRICING ? "Demo price and pack size" : product.packSize}
+          </span>
         </p>
 
-        <div className="mt-auto flex flex-col gap-3">
+        <div className="mt-auto flex flex-col gap-4">
           <div className="flex gap-3">
             <QuantityStepper label={product.name} value={quantity} onChange={setQuantity} />
             <Button className="flex-1" onClick={() => addToCart(product, quantity)}>
@@ -93,10 +95,9 @@ function QuickViewBody({ product }: { product: Product }) {
           <Link
             href={categoryHref(product.category)}
             onClick={() => openQuickView(null)}
-            className="group inline-flex min-h-11 items-center gap-2 self-start font-heading text-[0.9375rem] font-semibold text-purple hover:text-purple-hover"
+            className="inline-flex min-h-11 items-center self-start text-[0.9375rem] font-bold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:decoration-[3px]"
           >
             More {category.name}
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>

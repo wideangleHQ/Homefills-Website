@@ -1,17 +1,17 @@
 "use client";
 
-import { LayoutGrid } from "lucide-react";
 import Image from "next/image";
 
+import { categoryTone } from "@/config/category-tones";
 import { categories, type CategorySlug } from "@/data/catalog";
 import { cn } from "@/lib/utils";
 
 import { useShopQuery } from "./use-shop-query";
 
 const chip =
-  "flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full border py-1 pr-4 pl-1 font-heading text-sm font-semibold whitespace-nowrap transition-colors duration-150";
+  "flex min-h-11 shrink-0 snap-start items-center gap-2 rounded-full edge-ui py-1 text-sm font-bold whitespace-nowrap text-ink transition-[background-color,transform,box-shadow] duration-180 ease-standard";
 
-/** Category chips. Selecting one updates ?category= and brings the catalogue into view. */
+/** Category chips (Design.md §11.6). Selecting one updates ?category= and brings the catalogue into view. */
 export function CategoryNav() {
   const { query, update } = useShopQuery();
 
@@ -28,7 +28,7 @@ export function CategoryNav() {
 
   return (
     <nav aria-label="Shop by category" className="container-page">
-      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 py-1 [scrollbar-width:none] min-[30rem]:-mx-5 min-[30rem]:px-5 md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className="-mx-4 flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 pt-1 pb-2 [scrollbar-width:none] min-[30rem]:-mx-5 min-[30rem]:px-5 md:mx-0 md:flex-wrap md:px-0 [&::-webkit-scrollbar]:hidden">
         {options.map((o) => {
           const active = query.category === o.slug;
           return (
@@ -39,18 +39,17 @@ export function CategoryNav() {
                 onClick={() => select(o.slug)}
                 className={cn(
                   chip,
-                  active
-                    ? "border-purple bg-purple text-surface"
-                    : "border-line bg-surface text-purple hover:border-purple",
+                  o.image ? "pr-4 pl-1" : "px-4",
+                  active ? "bg-coral-soft shadow-hard-sm" : "bg-white hover:bg-cream",
                 )}
               >
-                <span className="relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-soft">
-                  {o.image ? (
+                {o.slug && o.image && (
+                  <span
+                    className={cn("relative size-9 shrink-0 overflow-hidden rounded-full edge-hair", categoryTone[o.slug])}
+                  >
                     <Image src={o.image} alt="" fill sizes="36px" className="object-cover" />
-                  ) : (
-                    <LayoutGrid className="size-4 text-purple" aria-hidden />
-                  )}
-                </span>
+                  </span>
+                )}
                 {o.name}
               </button>
             </li>
@@ -62,5 +61,5 @@ export function CategoryNav() {
 }
 
 export function CategoryNavFallback() {
-  return <div className="container-page h-[3.25rem]" aria-hidden />;
+  return <div className="container-page h-14" aria-hidden />;
 }

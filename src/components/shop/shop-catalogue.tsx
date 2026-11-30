@@ -28,26 +28,26 @@ export function ShopCatalogue() {
   const sheetFilterCount = active.filter((f) => f.key !== "q").length;
 
   return (
-    <section id="catalogue" aria-labelledby="catalogue-title" className="scroll-mt-[calc(var(--header-h)+2.4rem)]">
-      {/* Sticky below the global header (which includes its announcement bar). */}
-      <div className="sticky top-[calc(var(--header-h)+2.4rem)] z-30 border-b border-line bg-canvas/95 backdrop-blur-xs">
+    <section id="catalogue" aria-labelledby="catalogue-title">
+      {/* Sticky below the global header and its announcement bar (Design.md §11.7). Solid, no blur. */}
+      <div className="sticky top-(--chrome-h) z-30 border-b border-line bg-cream">
         <div className="container-page flex items-center gap-2 py-2.5 lg:gap-3">
           <label className="relative flex min-w-0 flex-1 items-center lg:max-w-sm">
             <span className="sr-only">Search products</span>
-            <Search className="pointer-events-none absolute left-3 size-4.5 text-subtle" aria-hidden />
+            <Search className="pointer-events-none absolute left-3 size-4.5 text-ink" aria-hidden />
             <input
               type="search"
               value={query.q}
               onChange={(e) => update({ q: e.target.value }, "replace")}
               placeholder="Search spices, blends…"
-              className="h-11 w-full rounded-md border border-subtle bg-surface pr-10 pl-9 font-heading text-[0.9375rem] text-ink placeholder:text-subtle [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-11 w-full rounded-sm edge-ui bg-white pr-10 pl-9 text-[0.9375rem] font-medium text-ink placeholder:text-subtle [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query.q && (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => update({ q: "" })}
-                className="absolute right-1 grid size-9 place-items-center rounded text-subtle hover:text-purple"
+                className="absolute right-0.5 grid size-10 place-items-center rounded-xs text-ink hover:bg-coral-soft"
               >
                 <X className="size-4" />
               </button>
@@ -97,7 +97,7 @@ export function ShopCatalogue() {
           </div>
 
           {/* Phones/tablets: sort is an icon over a native select, so the OS picker opens. */}
-          <label className="relative grid size-11 shrink-0 place-items-center rounded-md border border-subtle bg-surface text-purple lg:hidden">
+          <label className="relative grid size-11 shrink-0 place-items-center rounded-sm edge-ui bg-white text-ink press lg:hidden">
             <ArrowUpDown className="size-4.5" aria-hidden />
             <span className="sr-only">Sort by</span>
             <select
@@ -113,11 +113,11 @@ export function ShopCatalogue() {
             </select>
           </label>
 
-          <Button variant="outline" className="relative shrink-0 max-lg:size-11 max-lg:px-0" onClick={() => setFiltersOpen(true)}>
+          <Button variant="secondary" className="relative shrink-0 max-lg:size-11 max-lg:px-0" onClick={() => setFiltersOpen(true)}>
             <SlidersHorizontal />
             <span className="max-lg:sr-only">More filters</span>
             {sheetFilterCount > 0 && (
-              <span className="grid min-w-5 place-items-center rounded-full bg-purple px-1 text-[0.6875rem] leading-5 text-surface max-lg:absolute max-lg:-top-1.5 max-lg:-right-1.5">
+              <span className="grid h-5 min-w-5 place-items-center rounded-full border-[1.5px] border-ink bg-coral px-1 text-micro font-extrabold tracking-normal text-ink max-lg:absolute max-lg:-top-2 max-lg:-right-2">
                 {sheetFilterCount}
                 <span className="sr-only"> active</span>
               </span>
@@ -128,10 +128,10 @@ export function ShopCatalogue() {
 
       <div className="container-page pt-4 pb-12 md:pb-16">
         <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 md:mb-6">
-          <h2 id="catalogue-title" className="font-heading text-xl font-semibold md:text-2xl">
+          <h2 id="catalogue-title" className="text-h2">
             {query.category ? categoryName(query.category) : "All products"}
           </h2>
-          <p aria-live="polite" className="text-meta text-subtle">
+          <p aria-live="polite" className="text-meta font-semibold text-subtle">
             {results.length} {results.length === 1 ? "product" : "products"}
           </p>
           {active.length > 0 && (
@@ -142,7 +142,7 @@ export function ShopCatalogue() {
                     type="button"
                     onClick={() => update(f.remove)}
                     aria-label={`Remove filter ${f.label}`}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-purple bg-purple-tint pr-2.5 pl-3 font-heading text-sm font-semibold text-purple hover:bg-surface"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-sm edge-ui bg-coral-soft pr-2 pl-3 text-sm font-bold text-ink transition-colors hover:bg-white"
                   >
                     {f.label} <X className="size-3.5" aria-hidden />
                   </button>
@@ -152,7 +152,7 @@ export function ShopCatalogue() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="min-h-9 px-2 font-heading text-sm font-semibold text-purple underline underline-offset-4 hover:text-purple-hover"
+                  className="min-h-9 px-2 text-sm font-bold text-ink underline decoration-coral decoration-2 underline-offset-4 hover:decoration-[3px]"
                 >
                   Clear all
                 </button>
@@ -162,9 +162,9 @@ export function ShopCatalogue() {
         </div>
 
         {results.length === 0 ? (
-          <div className="flex flex-col items-start gap-4 rounded-lg border border-line bg-surface p-6 md:p-8">
-            <h3 className="font-heading text-h3 font-semibold">No products match these filters.</h3>
-            <p className="font-serif text-ink">Try a different search, widen the price range or clear the filters.</p>
+          <div className="flex flex-col items-start gap-4 rounded-lg edge-hair bg-white p-6 shadow-clay-sm md:p-8">
+            <h3 className="text-lg">No products match these filters.</h3>
+            <p className="text-ink">Try a different search, widen the price range or clear the filters.</p>
             <Button onClick={reset}>Clear all filters</Button>
           </div>
         ) : (
@@ -175,17 +175,17 @@ export function ShopCatalogue() {
       <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
         <SheetContent
           side={columns >= 4 ? "right" : "bottom"}
-          className="gap-0 bg-canvas data-[side=bottom]:max-h-[88dvh] data-[side=bottom]:rounded-t-xl data-[side=right]:w-full data-[side=right]:sm:max-w-md"
+          className="gap-0 data-[side=bottom]:max-h-[88dvh] data-[side=right]:w-full data-[side=right]:sm:max-w-md"
         >
           <SheetHeader className="border-b border-line px-5 py-4">
-            <SheetTitle className="text-xl font-semibold text-purple">Filters</SheetTitle>
+            <SheetTitle className="text-xl font-extrabold">Filters</SheetTitle>
             <SheetDescription>Results update as you choose.</SheetDescription>
           </SheetHeader>
           <div className="flex-1 overflow-y-auto px-5 py-5">
             <FilterPanel query={query} update={update} />
           </div>
           <SheetFooter className="flex-row gap-3 border-t border-line px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-            <Button variant="outline" className="flex-1" onClick={reset} disabled={active.length === 0}>
+            <Button variant="secondary" className="flex-1" onClick={reset} disabled={active.length === 0}>
               Clear all
             </Button>
             <Button className="flex-1" onClick={() => setFiltersOpen(false)}>
@@ -221,11 +221,11 @@ function SelectField({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 cursor-pointer appearance-none rounded-md border border-subtle bg-surface pr-9 pl-3 font-heading text-sm font-medium text-ink hover:border-purple"
+        className="h-11 cursor-pointer appearance-none rounded-sm edge-ui bg-white pr-9 pl-3 text-sm font-semibold text-ink transition-colors hover:bg-cream"
       >
         {children}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-3 size-4 text-purple" aria-hidden />
+      <ChevronDown className="pointer-events-none absolute right-3 size-4 text-ink" aria-hidden />
     </label>
   );
 }
@@ -253,7 +253,7 @@ function ProductGrid({ items, columns }: { items: typeof products; columns: numb
     <>
       {chunks.map((chunk, i) => (
         <div key={i}>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-6 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4 lg:gap-x-5 xl:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5 xl:gap-6">
             {chunk.items.map((product) => (
               <li key={product.id}>
                 <ProductCard product={product} detail="spec" />
@@ -270,7 +270,7 @@ function ProductGrid({ items, columns }: { items: typeof products; columns: numb
             <p className="text-meta text-subtle">
               Showing {visible.length} of {items.length}
             </p>
-            <Button variant="outline" onClick={() => setRows((r) => r + ROWS_PER_PAGE)}>
+            <Button variant="secondary" onClick={() => setRows((r) => r + ROWS_PER_PAGE)}>
               Load more products
             </Button>
           </>
@@ -286,10 +286,10 @@ function ProductGrid({ items, columns }: { items: typeof products; columns: numb
 
 function PromoStrip({ promo }: { promo: Promo }) {
   return (
-    <aside aria-label="Promotion" className="my-6 md:my-8">
+    <aside aria-label="Promotion" className="my-6 md:my-10">
       <Link
         href={promo.href}
-        className="group relative block aspect-[2.1/1] overflow-hidden rounded-xl bg-soft"
+        className="relative block aspect-[2.1/1] overflow-hidden rounded-xl edge-strong bg-cream press-lg"
         aria-label={`${promo.cta}: ${promo.alt}`}
       >
         <Image
@@ -297,7 +297,7 @@ function PromoStrip({ promo }: { promo: Promo }) {
           alt=""
           fill
           sizes="(min-width: 1520px) 1328px, 100vw"
-          className="object-cover transition-transform duration-500 ease-(--ease-soft) group-hover:scale-[1.01]"
+          className="object-cover"
         />
       </Link>
     </aside>

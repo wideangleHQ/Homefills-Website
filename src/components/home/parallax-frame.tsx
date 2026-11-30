@@ -21,7 +21,7 @@ export function ParallaxFrame({ children }: { children: ReactNode }) {
     "absolute -inset-[6%] block translate-y-[calc(var(--p,0)*var(--amp))] [--amp:2%] md:[--amp:4%] motion-reduce:[--amp:0%]";
 
   return (
-    <span ref={ref} className="relative block aspect-square overflow-hidden rounded-lg">
+    <span ref={ref} className="relative block aspect-square overflow-hidden rounded-md">
       <motion.span className={layer} style={{ "--p": p } as MotionStyle}>
         {children}
       </motion.span>

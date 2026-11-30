@@ -5,23 +5,31 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { useStore } from "@/components/store/store-provider";
+import { cn } from "@/lib/utils";
 
 import { CountBadge } from "./site-header";
 
 const itemClass =
-  "relative flex h-(--bottom-nav-h) min-w-0 flex-1 flex-col items-center justify-center gap-1 font-heading text-[0.6875rem] font-medium text-subtle transition-colors duration-150 aria-[current=page]:text-purple";
+  "relative flex h-(--bottom-nav-h) min-w-0 flex-1 flex-col items-center justify-center gap-0.5 text-micro font-semibold text-ink";
 
 function Item({ icon: Icon, label, active }: { icon: LucideIcon; label: string; active?: boolean }) {
   return (
     <>
-      {active && <span aria-hidden className="absolute inset-x-5 top-0 h-0.5 rounded-full bg-purple" />}
-      <Icon className="size-5.5" strokeWidth={active ? 2.25 : 1.75} />
-      <span>{label}</span>
+      {/* Active: a Coral Soft tile behind the icon plus a bolder label, so state is not colour alone. */}
+      <span
+        className={cn(
+          "grid h-7.5 w-12 place-items-center rounded-sm transition-colors duration-180",
+          active && "bg-coral-soft",
+        )}
+      >
+        <Icon className="size-5.5" strokeWidth={active ? 2.25 : 1.75} />
+      </span>
+      <span className={cn(active && "font-extrabold")}>{label}</span>
     </>
   );
 }
 
-/** Mobile/tablet navigation (design.md §11). Hidden from lg up, where the header nav takes over. */
+/** Mobile/tablet navigation (Design.md §11.4). Hidden from 1024px up, where the header nav takes over. */
 export function BottomNav() {
   const pathname = usePathname();
   const { cartCount, setSearchOpen } = useStore();
@@ -35,7 +43,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Mobile"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t-[1.5px] border-ink bg-cream pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto flex max-w-xl">
         {links.map((l) => {
@@ -61,7 +69,7 @@ export function BottomNav() {
             aria-label={`Cart, ${cartCount} ${cartCount === 1 ? "item" : "items"}`}
           >
             <Item icon={ShoppingBag} label="Cart" active={pathname === "/cart"} />
-            {cartCount > 0 && <CountBadge count={cartCount} className="top-2 right-[calc(50%-1.25rem)]" />}
+            {cartCount > 0 && <CountBadge count={cartCount} className="top-1.5 right-[calc(50%-1.5rem)]" />}
           </Link>
         </li>
       </ul>

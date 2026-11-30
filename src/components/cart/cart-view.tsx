@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -28,12 +28,10 @@ export function CartView() {
   if (cart.length === 0) {
     return (
       <div className="container-page flex min-h-[50svh] flex-col items-start justify-center gap-4 py-12">
-        <h1 className="text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] leading-tight font-semibold">
-          Your cart is waiting for something good.
-        </h1>
-        <p className="max-w-md font-serif text-ink">Spices, blends, superfoods and staples are a tap away.</p>
-        <Link href="/shop" className={buttonVariants({ size: "lg" })}>
-          Explore Our Collection <ArrowRight />
+        <h1 className="max-w-[22ch] text-h1">Your cart is waiting for something good.</h1>
+        <p className="max-w-md text-lead text-ink">Spices, blends, superfoods and staples are a tap away.</p>
+        <Link href="/shop" className={buttonVariants({ size: "lg", className: "mt-2" })}>
+          Explore our collection
         </Link>
       </div>
     );
@@ -49,13 +47,13 @@ export function CartView() {
   return (
     <div className="container-page pt-5 pb-12 md:pt-8 md:pb-16">
       <div className="mb-5 flex flex-wrap items-baseline gap-x-3 md:mb-7">
-        <h1 className="text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] leading-tight font-semibold">Your cart</h1>
-        <p className="text-meta text-subtle">
+        <h1 className="text-h1">Your cart</h1>
+        <p className="text-meta font-semibold text-subtle">
           {cartCount} {cartCount === 1 ? "item" : "items"}
         </p>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:gap-10">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start xl:gap-12">
         <div className="flex min-w-0 flex-col gap-8">
           <OfferProgress pricing={pricing} offers={demoOffers} />
 
@@ -63,47 +61,47 @@ export function CartView() {
             <h2 id="cart-items-title" className="sr-only">
               Items in your cart
             </h2>
-            <ul className="divide-y divide-line rounded-lg border border-line bg-surface">
+            <ul className="divide-y divide-line rounded-lg edge-hair bg-white shadow-clay-sm">
               {cart.map(({ product, quantity }) => (
                 <li key={product.id} className="grid grid-cols-[4rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:p-4">
                   <Image
                     src={product.image}
                     alt=""
                     sizes="80px"
-                    className="aspect-square h-auto w-full rounded-md border border-line bg-surface object-contain"
+                    className="aspect-square h-auto w-full rounded-md edge-hair bg-white object-contain p-1"
                   />
                   <div className="min-w-0">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="font-heading font-semibold text-purple">{product.name}</p>
+                      <p className="font-semibold text-ink">{product.name}</p>
                       <button
                         type="button"
                         aria-label={`Remove ${product.name}`}
                         onClick={() => setProductQuantity(product, 0)}
-                        className="-mt-2 -mr-2 grid size-10 shrink-0 place-items-center rounded-md text-subtle hover:bg-purple-tint hover:text-purple sm:hidden"
+                        className="-mt-2.5 -mr-2.5 grid size-11 shrink-0 place-items-center rounded-sm text-ink transition-colors hover:bg-coral-soft sm:hidden"
                       >
                         <Trash2 className="size-4" />
                       </button>
                     </div>
-                    <p className="text-meta text-subtle">
+                    <p className="text-meta font-medium text-subtle">
                       {product.packSize} · {formatPrice(product.price)} each
                     </p>
                     <div className="mt-2 flex items-center justify-between gap-3 sm:hidden">
                       <AddControl product={product} />
-                      <p className="font-heading font-semibold text-ink tabular-nums">
+                      <p className="font-extrabold text-ink tabular-nums">
                         {formatPrice(product.price * quantity)}
                       </p>
                     </div>
                   </div>
                   <div className="hidden items-center gap-4 sm:flex">
                     <AddControl product={product} />
-                    <p className="w-16 text-right font-heading font-semibold text-ink tabular-nums">
+                    <p className="w-16 text-right font-extrabold text-ink tabular-nums">
                       {formatPrice(product.price * quantity)}
                     </p>
                     <button
                       type="button"
                       aria-label={`Remove ${product.name}`}
                       onClick={() => setProductQuantity(product, 0)}
-                      className="grid size-10 place-items-center rounded-md text-subtle hover:bg-purple-tint hover:text-purple"
+                      className="grid size-11 place-items-center rounded-sm text-ink transition-colors hover:bg-coral-soft"
                     >
                       <Trash2 className="size-4" />
                     </button>
@@ -120,10 +118,10 @@ export function CartView() {
                 label="Suggested add-ons"
                 header={
                   <div className="flex flex-col gap-1">
-                    <h2 id="addons-title" className="text-[clamp(1.25rem,1rem+1vw,1.75rem)] leading-tight font-semibold">
+                    <h2 id="addons-title" className="text-h2">
                       A Little More Goodness?
                     </h2>
-                    <p className="font-serif text-sm text-ink sm:text-base">{addOnMessage}</p>
+                    <p className="text-sm text-ink sm:text-base">{addOnMessage}</p>
                   </div>
                 }
               />
@@ -144,9 +142,9 @@ function OrderSummary({ pricing, itemCount }: { pricing: ReturnType<typeof price
   return (
     <aside
       aria-labelledby="summary-title"
-      className="rounded-lg border border-line bg-surface p-5 lg:sticky lg:top-[calc(var(--header-h)+2.4rem+1rem)]"
+      className="rounded-lg edge-ui bg-white p-5 shadow-hard-md lg:sticky lg:top-[calc(var(--chrome-h)+1rem)]"
     >
-      <h2 id="summary-title" className="mb-4 font-heading text-lg font-semibold text-purple">
+      <h2 id="summary-title" className="mb-4 font-sans text-lg font-extrabold">
         Price details
       </h2>
       <dl className="flex flex-col gap-2.5 text-[0.9375rem] text-ink">
@@ -162,7 +160,7 @@ function OrderSummary({ pricing, itemCount }: { pricing: ReturnType<typeof price
               Demo discount ({d.percent}% off)
               <span className="block text-meta text-subtle">Max {formatPrice(d.maxDiscount)}</span>
             </dt>
-            <dd className="text-success tabular-nums">−{formatPrice(pricing.discount)}</dd>
+            <dd className="font-bold text-success tabular-nums">−{formatPrice(pricing.discount)}</dd>
           </div>
         )}
         <div className={row}>
@@ -171,7 +169,7 @@ function OrderSummary({ pricing, itemCount }: { pricing: ReturnType<typeof price
             {pricing.deliveryFee === 0 ? (
               <>
                 <s className="mr-1.5 text-subtle">{formatPrice(deliveryCharge)}</s>
-                <span className="font-semibold text-success">FREE</span>
+                <span className="font-extrabold text-success">FREE</span>
               </>
             ) : (
               formatPrice(pricing.deliveryFee)
@@ -181,20 +179,20 @@ function OrderSummary({ pricing, itemCount }: { pricing: ReturnType<typeof price
         {pricing.savings > 0 && (
           <div className={row}>
             <dt>Total savings</dt>
-            <dd className="font-semibold text-success tabular-nums">{formatPrice(pricing.savings)}</dd>
+            <dd className="font-extrabold text-success tabular-nums">{formatPrice(pricing.savings)}</dd>
           </div>
         )}
-        <div className={`${row} mt-1 border-t border-line pt-3 font-heading text-lg font-semibold`}>
-          <dt>To pay</dt>
-          <dd className="text-purple tabular-nums">{formatPrice(pricing.total)}</dd>
+        <div className={`${row} mt-1 border-t border-line pt-3 font-extrabold`}>
+          <dt className="text-lg">To pay</dt>
+          <dd className="text-price-lg tracking-[-0.01em] tabular-nums">{formatPrice(pricing.total)}</dd>
         </div>
       </dl>
 
       <div className="mt-5 flex flex-col gap-2.5">
         <Button disabled className="w-full">
-          Checkout unavailable in demo
+          Checkout disabled
         </Button>
-        <Link href="/shop" className={buttonVariants({ variant: "outline", className: "w-full" })}>
+        <Link href="/shop" className={buttonVariants({ variant: "secondary", className: "w-full" })}>
           Continue shopping
         </Link>
       </div>

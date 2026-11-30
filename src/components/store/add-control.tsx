@@ -9,9 +9,9 @@ import { cn } from "@/lib/utils";
 import { useStore } from "./store-provider";
 
 /**
- * Blinkit-style compact control: an ADD button that becomes a − qty + stepper.
- * Both states share one footprint so the card never shifts. Quantity lives in
- * the shared cart, so every card, the header badge and the cart drawer agree.
+ * Compact ADD control (Design.md §8.3): a coral ADD button that becomes a − qty + stepper in the
+ * same 84 × 36px footprint, so the card never shifts. Quantity lives in the shared cart, so every
+ * card, the header badge and the cart page agree.
  */
 export function AddControl({ product, className }: { product: Product; className?: string }) {
   const { quantityOf, setProductQuantity } = useStore();
@@ -27,7 +27,7 @@ export function AddControl({ product, className }: { product: Product; className
     restoreFocus.current = null;
   }, [qty]);
 
-  const shell = "h-9 w-[5.25rem] rounded-md font-heading text-sm font-semibold";
+  const shell = "h-9 w-[5.25rem] rounded-sm edge-ui bg-coral text-sm text-ink";
 
   if (qty === 0) {
     return (
@@ -41,7 +41,7 @@ export function AddControl({ product, className }: { product: Product; className
         }}
         className={cn(
           shell,
-          "relative animate-in border border-purple bg-surface tracking-wide text-purple duration-150 fade-in after:absolute after:-inset-1 hover:bg-purple-tint active:bg-purple-tint",
+          "relative font-bold tracking-[0.03em] press hover:bg-coral-hover active:bg-coral-pressed after:absolute after:-inset-1",
           className,
         )}
       >
@@ -51,14 +51,14 @@ export function AddControl({ product, className }: { product: Product; className
   }
 
   const step =
-    "grid h-full w-8 place-items-center transition-colors hover:bg-purple-hover active:bg-purple-pressed";
+    "grid h-full w-8 place-items-center transition-colors duration-120 hover:bg-coral-hover active:bg-coral-pressed";
   return (
     <div
       role="group"
       aria-label={`${product.name} quantity`}
       className={cn(
         shell,
-        "relative flex animate-in items-center justify-between overflow-hidden border border-purple bg-purple text-surface duration-150 fade-in",
+        "relative flex animate-in items-center justify-between overflow-hidden shadow-hard-sm duration-150 fade-in",
         className,
       )}
     >
@@ -73,7 +73,7 @@ export function AddControl({ product, className }: { product: Product; className
       >
         <Minus className="size-3.5" />
       </button>
-      <output aria-live="polite" className="min-w-4 text-center tabular-nums">
+      <output aria-live="polite" className="min-w-4 text-center font-extrabold tabular-nums">
         {qty}
       </output>
       <button

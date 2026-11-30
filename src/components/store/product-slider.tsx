@@ -60,7 +60,7 @@ export function ProductSlider({
         {header}
         <div className="hidden shrink-0 gap-2 md:flex">
           <Button
-            variant="outline"
+            variant="secondary"
             size="icon"
             aria-label="Previous products"
             disabled={edge.start}
@@ -69,7 +69,7 @@ export function ProductSlider({
             <ChevronLeft className="size-5" />
           </Button>
           <Button
-            variant="outline"
+            variant="secondary"
             size="icon"
             aria-label="Next products"
             disabled={edge.end}
@@ -86,7 +86,7 @@ export function ProductSlider({
         role="region"
         aria-label={label}
         tabIndex={0}
-        className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto overscroll-x-contain px-4 py-1 [scrollbar-width:none] min-[30rem]:-mx-5 min-[30rem]:scroll-px-5 min-[30rem]:px-5 md:mx-0 md:scroll-px-0 md:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 snap-x snap-mandatory scroll-px-4 overflow-x-auto overscroll-x-contain px-4 pt-1 pb-2 [scrollbar-width:none] min-[30rem]:-mx-5 min-[30rem]:scroll-px-5 min-[30rem]:px-5 md:mx-0 md:scroll-px-0 md:px-0 [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-3 [--card-w:clamp(8.5rem,min(42vw,30dvh),14rem)] md:gap-4 md:[--card-w:clamp(9.5rem,min(22vw,24dvh),14rem)]">
           {products.map((product) => (

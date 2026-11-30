@@ -8,8 +8,8 @@ import type { CartPricing } from "@/lib/cart-pricing";
 import { cn } from "@/lib/utils";
 
 /**
- * Milestone progress bar for the demo cart offers. Width and messages derive from the eligible
- * subtotal, so every quantity change updates it immediately.
+ * Milestone progress bar for the demo cart offers (Design.md §11.10). Width and messages derive
+ * from the eligible subtotal, so every quantity change updates it immediately.
  */
 export function OfferProgress({
   pricing,
@@ -46,23 +46,23 @@ export function OfferProgress({
   return (
     <section
       aria-label="Cart offers"
-      className={cn("rounded-lg border border-line bg-surface", compact ? "p-4" : "p-4 sm:p-5")}
+      className={cn("rounded-lg edge-ui bg-white shadow-hard-sm", compact ? "p-4" : "p-4 sm:p-5")}
     >
       <div className="flex items-start justify-between gap-3">
         <div aria-live="polite" className="min-w-0">
-          <p className={cn("font-heading font-semibold text-purple", compact ? "text-sm" : "text-[0.9375rem] sm:text-base")}>
+          <p className={cn("font-bold text-ink", compact ? "text-sm" : "text-[0.9375rem] sm:text-base")}>
             {status.title}
           </p>
-          <p className="mt-0.5 text-meta text-ink">{status.sub}</p>
+          <p className="mt-0.5 text-meta text-subtle">{status.sub}</p>
         </div>
         {offers.isDemo && (
-          <span className="shrink-0 rounded-full border border-orange px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-ink uppercase">
+          <span className="shrink-0 rounded-xs bg-sun-soft px-2 py-1 text-micro font-extrabold tracking-[0.04em] text-ink uppercase">
             Demo offer
           </span>
         )}
       </div>
 
-      <div className="relative mt-4 mb-9 px-2.5">
+      <div className="relative mt-5 mb-12 px-2.5">
         <div
           role="progressbar"
           aria-label="Progress towards demo offers"
@@ -70,41 +70,48 @@ export function OfferProgress({
           aria-valuemax={end}
           aria-valuenow={Math.min(pricing.eligibleSubtotal, end)}
           aria-valuetext={`${formatPrice(pricing.eligibleSubtotal)} of ${formatPrice(end)}`}
-          className="h-2 overflow-hidden rounded-full bg-disabled"
+          className="h-2.5 overflow-hidden rounded-full border-[1.5px] border-ink bg-disabled"
         >
           <div
-            className="h-full rounded-full bg-purple transition-[width] duration-300 ease-(--ease-soft) motion-reduce:transition-none"
+            className="h-full rounded-full bg-coral transition-[width] duration-[320ms] ease-standard motion-reduce:transition-none"
             style={{ width: `${fill}%` }}
           />
         </div>
 
-        {markers.map(({ m, at, label }) => (
-          <div
-            key={m.id}
-            className="absolute top-1 flex -translate-x-1/2 flex-col items-center"
-            style={{ left: `calc(0.625rem + (100% - 1.25rem) * ${at / 100})` }}
-          >
-            <span
+        {markers.map(({ m, at, label }) => {
+          // The last marker sits on the bar's end, so its label right-aligns to it instead of
+          // centring past the card edge; labels stack on two lines so they never collide.
+          const last = at === 100;
+          return (
+            <div
+              key={m.id}
               className={cn(
-                "-mt-2.5 grid size-5 place-items-center rounded-full border-2 transition-colors duration-300",
-                m.unlocked ? "border-purple bg-purple text-surface" : "border-subtle bg-surface",
+                "absolute top-1.5 flex flex-col",
+                last ? "-translate-x-[calc(100%-0.625rem)] items-end text-right" : "-translate-x-1/2 items-center text-center",
               )}
+              style={{ left: `calc(0.625rem + (100% - 1.25rem) * ${at / 100})` }}
             >
-              {m.unlocked && <Check className="size-3" strokeWidth={3} aria-hidden />}
-            </span>
-            <span
-              className={cn(
-                "mt-1 text-center text-[0.6875rem] leading-tight whitespace-nowrap sm:text-meta",
-                // Keep the last label inside the card instead of centring past the edge.
-                at === 100 && "translate-x-[-35%]",
-                m.unlocked ? "font-semibold text-purple" : "text-subtle",
-              )}
-            >
-              {formatPrice(m.threshold)} · {label}
-              <span className="sr-only">{m.unlocked ? " unlocked" : ` locked, ${formatPrice(m.remaining)} to go`}</span>
-            </span>
-          </div>
-        ))}
+              <span
+                className={cn(
+                  "-mt-3 grid size-5 place-items-center rounded-full border-[1.5px] border-ink transition-colors duration-[320ms]",
+                  m.unlocked ? "bg-sun" : "bg-white",
+                )}
+              >
+                {m.unlocked && <Check className="size-3 text-ink" strokeWidth={3.25} aria-hidden />}
+              </span>
+              <span
+                className={cn(
+                  "mt-1 flex flex-col text-micro leading-tight whitespace-nowrap sm:text-meta",
+                  m.unlocked ? "font-extrabold text-ink" : "font-medium text-subtle",
+                )}
+              >
+                <span className="tabular-nums">{formatPrice(m.threshold)}</span>
+                <span>{label}</span>
+                <span className="sr-only">{m.unlocked ? " unlocked" : ` locked, ${formatPrice(m.remaining)} to go`}</span>
+              </span>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
